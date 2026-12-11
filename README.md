@@ -5,11 +5,26 @@ transparent risk score that explains every point, instead of a black-box number.
 
 Built for the **CoinGecko × Superteam "Long Tail Analytics"** hackathon track.
 
-<!-- Screenshot placeholder: dashboard (new pools feed + insight strip) -->
-<!-- ![Solana Token Radar dashboard](docs/screenshot-dashboard.png) -->
+![Solana Token Radar dashboard — new pools feed with insight strip and risk badges](docs/screenshots/dashboard-new-pools.png)
 
-<!-- Screenshot placeholder: token detail (risk score breakdown) -->
-<!-- ![Token detail with explained risk score](docs/screenshot-token.png) -->
+*New pools feed: live insight strip (share high/extreme risk, pools under an
+hour old, median liquidity, zero-sell pools) over the freshest Solana pools,
+each with an explained 0–100 risk score. Data by CoinGecko.*
+
+![Screened feed — CoinGecko Analyst Megafilter](docs/screenshots/dashboard-screened.png)
+
+*Screened feed: Analyst Megafilter slice (≥$10K liquidity, ≥$5K 24h volume)
+— the part of the long tail that survived first contact.*
+
+![Token detail — holders, authorities, honeypot check](docs/screenshots/token-detail.png)
+
+*Token detail: price, liquidity, holders and top-10 concentration, mint/freeze
+authority, honeypot flag, GT Score.*
+
+![Risk score breakdown — every point explained](docs/screenshots/token-risk-breakdown.png)
+
+*Why this score? Every point of the risk score, explained — disagree with a
+weight and still use the facts underneath.*
 
 ## Features
 
