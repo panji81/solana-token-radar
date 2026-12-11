@@ -50,8 +50,22 @@ function num(v: unknown): number | null {
   const n = typeof v === "number" ? v : Number.parseFloat(String(v));
   return Number.isFinite(n) ? n : null;
 }
+const HTML_ENTITIES: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'",
+};
+/** CoinGecko sometimes returns HTML-escaped names (e.g. "Romeo &amp; juliet"). */
+function decodeEntities(s: string): string {
+  return s.replace(/&(#\d+|[a-zA-Z]+);/g, (m, code: string) => {
+    if (HTML_ENTITIES[code]) return HTML_ENTITIES[code];
+    if (code.startsWith("#")) {
+      const n = Number(code.slice(1));
+      return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
+    }
+    return m;
+  });
+}
 function str(v: unknown): string | null {
-  return typeof v === "string" && v.length > 0 ? v : null;
+  return typeof v === "string" && v.length > 0 ? decodeEntities(v) : null;
 }
 
 /** Relationship ids look like "solana_<address>"; strip the network prefix. */

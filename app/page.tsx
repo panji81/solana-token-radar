@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Attribution, SourceBanner } from "@/components/Attribution";
 import { RiskBadge } from "@/components/RiskBadge";
@@ -181,7 +182,13 @@ export default function DashboardPage() {
                           <span className="token-fallback">{pool.baseToken.symbol.slice(0, 2)}</span>
                         )}
                         <span>
-                          <span className="token-name">{pool.baseToken.symbol}</span>{" "}
+                          <Link
+                            href={`/token/${pool.baseToken.address}`}
+                            className="token-name"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {pool.baseToken.symbol}
+                          </Link>{" "}
                           <span className="muted">{pool.baseToken.name}</span>
                           <div className="token-sub">
                             {pool.dex ?? "DEX"} · {shortAddress(pool.baseToken.address)}
